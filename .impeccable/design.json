@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T07:00:00Z",
+  "title": "Design System: SmartGym",
+  "seededFrom": {
+    "world": "light-shadow-caustics-indoor-weather-sun",
+    "seed": "seed:4597127bdbb8c149"
+  },
+  "extensions": {
+    "colorMeta": {
+      "sun-amber": {
+        "role": "primary",
+        "displayName": "Sun Amber",
+        "canonical": "#ffc24a",
+        "tonalRamp": ["#2d1d04", "#543809", "#7c5410", "#a67118", "#d18f22", "#ffc24a", "#ffda85", "#fff0c7"]
+      },
+      "haze-amber": {
+        "role": "primary",
+        "displayName": "Haze Amber",
+        "canonical": "#e5a32b",
+        "tonalRamp": ["#291b05", "#4c320b", "#714b12", "#97651a", "#be8122", "#e5a32b", "#efc068", "#f9dfa9"]
+      },
+      "silhouette-black": {
+        "role": "neutral",
+        "displayName": "Silhouette Black",
+        "canonical": "#0b0b0b",
+        "tonalRamp": ["#050505", "#0b0b0b", "#151412", "#1e1c19", "#2e2920", "#554c3d", "#8d8270", "#f4efe2"]
+      },
+      "warm-chalk": {
+        "role": "neutral",
+        "displayName": "Warm Chalk",
+        "canonical": "#f4efe2",
+        "tonalRamp": ["#26231d", "#453f34", "#6b6352", "#938874", "#b5aa96", "#d4ccb9", "#ebe5d7", "#f4efe2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Condensed", "purpose": "Uppercase hero and section headings." },
+      "headline": { "displayName": "Headline Condensed", "purpose": "Workspace page and panel titles." },
+      "body": { "displayName": "Body Sans", "purpose": "Readable UI descriptions, ingredients, and inputs." },
+      "label": { "displayName": "Label Sans", "purpose": "Tabular units, tags, and navigation section labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "color-shift", "value": "150ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Crisp fill and border state shifts on hover and toggle." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (On Amber)",
+      "kind": "button",
+      "refersTo": "button-primary-amber",
+      "description": "High-contrast primary CTA placed over Haze Amber hero and banner surfaces.",
+      "html": "<button class=\"ds-btn-amber\">Susun Rencana Hari Ini <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><line x1=\"4\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"13 6 19 12 13 18\"/></svg></button>",
+      "css": ".ds-btn-amber { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; background: #0b0b0b; color: #ffc24a; border: 1px solid #0b0b0b; border-radius: 0; font-family: 'Public Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-amber:hover { background: #1e1c19; } .ds-btn-amber:focus-visible { outline: 2px solid #0b0b0b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button (On Dark)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Primary action button inside the Silhouette Black application workspace.",
+      "html": "<button class=\"ds-btn-dark\">Selesaikan Sesi Hari Ini</button>",
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 24px; background: #ffc24a; color: #0b0b0b; border: 1px solid #ffc24a; border-radius: 0; font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-dark:hover { background: #ffd55a; } .ds-btn-dark:focus-visible { outline: 2px solid #ffc24a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Location Mode Switch",
+      "kind": "chip",
+      "description": "Two-state switcher toggling instantly between Home equipment adaptation and Gym mode.",
+      "html": "<div class=\"ds-switch\" role=\"group\"><button class=\"ds-switch-btn ds-switch-active\" aria-pressed=\"true\">Di Rumah</button><button class=\"ds-switch-btn\" aria-pressed=\"false\">Ke Gym</button></div>",
+      "css": ".ds-switch { display: inline-flex; padding: 4px; background: #0b0b0b; border: 1px solid #2e2920; } .ds-switch-btn { min-height: 40px; padding: 6px 14px; border: none; background: transparent; color: #b5aa96; font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; } .ds-switch-btn:hover { color: #f4efe2; } .ds-switch-active { background: #ffc24a; color: #0b0b0b; } .ds-switch-active:hover { color: #0b0b0b; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Rectilinear dark input field with crisp hairline border and amber focus ring.",
+      "html": "<label class=\"ds-label\">Berat Badan (kg)<input class=\"ds-input\" type=\"number\" value=\"72.6\" /></label>",
+      "css": ".ds-label { display: flex; flex-direction: column; gap: 6px; font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 600; color: #f4efe2; } .ds-input { min-height: 44px; padding: 10px 14px; background: #0b0b0b; color: #f4efe2; border: 1px solid #2e2920; border-radius: 0; font-size: 14px; font-variant-numeric: tabular-nums; } .ds-input:focus-visible { outline: 2px solid #ffc24a; outline-offset: 2px; border-color: #ffc24a; }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "description": "Sidebar destination styled with full border and warm amber tint that persists in collapsed mode.",
+      "html": "<a class=\"ds-nav-active\" href=\"#workouts\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><line x1=\"6\" y1=\"12\" x2=\"18\" y2=\"12\"/><rect x=\"3\" y=\"8\" width=\"3\" height=\"8\"/><rect x=\"18\" y=\"8\" width=\"3\" height=\"8\"/></svg><span>Jadwal Workout</span></a>",
+      "css": ".ds-nav-active { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 12px; background: rgba(255, 194, 74, 0.15); border: 1px solid #ffc24a; color: #ffc24a; text-decoration: none; font-family: 'Public Sans', sans-serif; font-size: 14px; font-weight: 600; } .ds-nav-active:focus-visible { outline: 2px solid #ffc24a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Exercise Visual Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Workout card combining a dark glowing posture diagram, target muscle label, and tabular set/rep counters.",
+      "html": "<div class=\"ds-ex-card\"><div class=\"ds-ex-frame\"><span class=\"ds-ex-badge\">Dumbbell</span><svg width=\"96\" height=\"70\" viewBox=\"0 0 160 116\" aria-hidden=\"true\"><line x1=\"20\" y1=\"104\" x2=\"140\" y2=\"104\" stroke=\"#3D362B\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"30\" r=\"8\" fill=\"#24211B\" stroke=\"#F4EFE2\" stroke-width=\"2\"/><path d=\"M58 66 L86 70 L84 80 L58 76 Z\" fill=\"#FFC24A\"/></svg></div><div class=\"ds-ex-meta\"><strong>Dumbbell Goblet Squat</strong><span>3 x 9 · Quads</span></div></div>",
+      "css": ".ds-ex-card { background: #151412; border: 1px solid #2e2920; padding: 16px; color: #f4efe2; font-family: 'Public Sans', sans-serif; } .ds-ex-frame { position: relative; height: 112px; background: #0b0b0b; border: 1px solid #2e2920; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; } .ds-ex-badge { position: absolute; top: 8px; right: 8px; padding: 2px 8px; background: #1e1c19; border: 1px solid #3d362b; font-size: 11px; font-weight: 600; } .ds-ex-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; } .ds-ex-meta span { color: #ffc24a; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sodium Halo Gym Hall",
+    "overview": "SmartGym treats daily workout planning and Indonesian nutrition tracking as an architectural sodium-lit athletic hall anchored by a stark silhouette console. Rather than relying on neon-purple gradients, floating glass cards, or generic SaaS templates, the interface divides clearly between flooded Haze Amber action regions and matte Silhouette Black operational workspaces. On the public surface, full-bleed amber establishes athletic energy while keeping interactive controls (Home vs Gym switching, exercise movement visuals, and Indonesian meal summaries) grounded in crisp dark panels below the horizon. Inside the signed-in application, dark Hall Surface containers protect long-session readability while reserving Sun Amber strictly for primary actions, active toggles, and illuminated muscle targets.",
+    "keyCharacteristics": [
+      "Flooded Haze Amber atmospheric fields paired with matte Silhouette Black operational docks.",
+      "Condensed heavy uppercase display headings balanced by crisp neutral sans body copy and tabular numerals.",
+      "Flat zero-radius rectilinear containers defined by 1px hairline borders instead of floating drop shadows.",
+      "Purpose-built exercise posture diagrams and front/back anatomical muscle maps illuminated in Sun Amber."
+    ],
+    "rules": [
+      { "name": "The Horizon Split Rule", "body": "Atmospheric Haze Amber owns persuasion headers and top-level status banners, while Silhouette Black owns dense workout cards, meal ledgers, and forms.", "section": "colors" },
+      { "name": "The Zero-Glow Restraint Rule", "body": "Sun Amber illumination is reserved for anatomical muscle highlights, posture diagram targets, and the primary action; decorative neon glows around buttons or borders are forbidden.", "section": "colors" },
+      { "name": "The Tabular Numerals Rule", "body": "Every calorie counter, set-by-rep value, rest timer, weight log, and probability percentage uses font-variant-numeric: tabular-nums so numbers align cleanly across rows and live countdowns.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Cards, modals, drawers, and buttons carry zero blur shadows at rest; active states shift fill and border color directly.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep 0px corners and 1px hairline borders consistent across cards, buttons, and inputs.",
+      "Do highlight target muscles in #ffc24a on #0b0b0b frames inside ExerciseVisual and MuscleMap.",
+      "Do use #3b2806 for secondary text on Haze Amber surfaces to maintain WCAG AA contrast.",
+      "Do ensure every interactive control meets a minimum 44px tap target and displays a clear focus ring."
+    ],
+    "donts": [
+      "Don't add pill border-radius, floating drop shadows, glassmorphism blur, or blue-purple gradients.",
+      "Don't place gray text on #e5a32b amber backgrounds.",
+      "Don't omit loading, empty, or error states on data-driven views, and never render fabricated metrics without a simulation label."
+    ]
+  }
+}
