@@ -24,8 +24,8 @@ flowchart LR
   FE["Frontend (React 19 + Vite 6 + TS + Tailwind v4)"]
   BE["Backend API (Express 4 + TS)"]
   SB["Supabase (Auth + Postgres RLS)"]
-  NAI["Nutrition AI (Render)"]
-  WAI["Workout AI (Render)"]
+  NAI["Nutrition AI (AI/nutritions-services / Render)"]
+  WAI["Workout AI (AI/workout-services / Render)"]
 
   FE -->|"REST + Bearer JWT"| BE
   FE -->|"Supabase Auth"| SB
@@ -41,6 +41,7 @@ flowchart LR
 
 - **Frontend (`FE/`):** React `19.0.0`, Vite `6.2.0`, TypeScript `5.7.3`, Tailwind CSS `4.0.9`, React Router `7.5.0`, `@supabase/supabase-js` `2.49.1`.
 - **Backend (`BE/`):** Node.js + Express `4.21.2`, TypeScript `5.7.3`, `tsx` `4.19.2`, Zod `3.24.2`, `@supabase/supabase-js` `2.49.1`, `pg`, `dotenv`, `cors`.
+- **AI Services (`AI/`):** Python, FastAPI, Uvicorn, Pydantic; **Nutrition AI** memakai Keras (`smartgym_model.h5`) + NumPy (`scaler_params.json`); **Workout AI** memakai Pandas + rule-based recommendation engine (`recommendation_engine.py`, `exercise_dataset.csv`).
 - **Database & Auth:** Supabase PostgreSQL dengan Row Level Security (RLS) dan Supabase Auth.
 - **Media Gerakan & Makanan:** Dataset `yuhonas/free-exercise-db` (diambil runtime di client dengan caching) dan URL foto menu Indonesia terverifikasi di tabel `food_catalog`.
 
@@ -50,6 +51,9 @@ flowchart LR
 
 ```text
 .
+├── AI/
+│   ├── nutritions-services/   # FastAPI + Keras model klasifikasi mode nutrisi (app.py, smartgym_model.h5, scaler_params.json)
+│   └── workout-services/      # FastAPI + Pandas rule-based workout planner (api.py, recommendation_engine.py, exercise_dataset.csv, V1/, V2/)
 ├── BE/
 │   ├── src/
 │   │   ├── __tests__/         # Unit test logika nutrisi, filter alat, dan migrasi
@@ -83,10 +87,14 @@ flowchart LR
 
 ## Integrasi AI Microservices
 
-1. **Nutrition AI** (`https://smartgymnutrition-api.onrender.com/predict`)
-   Mengklasifikasikan target kalori harian (`Defisit (Fat Loss)`, `Maintenance`, `Surplus (Bulking)`) beserta probabilitas berdasarkan tinggi badan, berat badan, usia, dan gender.
-2. **Workout AI** (`https://smartgym-ai-workout.onrender.com/generate-workout-plan`)
-   Menghasilkan rencana workout 7 hari lengkap dengan target otot, set, repetisi, durasi istirahat, dan catatan progresi berbasis profil serta riwayat `workout_histories`.
+1. **Nutrition AI (`AI/nutritions-services/`)**
+   - Live Render: `https://smartgymnutrition-api.onrender.com`
+   - Model klasifikasi Keras (`smartgym_model.h5`) dengan standardisasi fitur (`scaler_params.json`) dari 4 input (`tinggi_badan`, `berat_badan`, `usia`, `gender` dengan `0 = Pria`, `1 = Wanita`).
+   - Endpoint: `GET /` (health check) dan `POST /predict` -> mengembalikan `prediction` (`Defisit (Fat Loss)`, `Maintenance`, `Surplus (Bulking)`), `class_index`, `probabilities`, dan `warnings` (otomatis memberi catatan jika usia di luar rentang training `18-49 tahun`).
+2. **Workout AI (`AI/workout-services/`)**
+   - Live Render: `https://smartgym-ai-workout.onrender.com`
+   - Rule-based recommendation engine berbasis `exercise_dataset.csv` (`fitness_level` menentukan split mingguan `easy | medium | intermediate`, `fitness_goal` menentukan sets/reps/rest `gain | lose | healthy`, dengan riwayat `workout_histories`). Folder `V2/` menyimpan iterasi terbaru (`api (1).py`, `recommendation_engine (1).py`) yang menambahkan `progression_note` pada tiap latihan.
+   - Endpoint: `GET /health` dan `POST /generate-workout-plan` -> mengembalikan `week_start` dan `days` (jadwal 7 hari).
 
 **Penanganan Cold Start Render Free-Tier:**
 - Timeout request diatur ke `60000 ms` (`AI_TIMEOUT_MS`), ditambah endpoint `POST /api/warmup` untuk membangunkan kedua layanan saat login atau dari halaman Profil.
@@ -129,6 +137,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 ### Prasyarat
 
 - Node.js 20+ dan npm
+- Python 3.10+ (opsional, jika ingin menjalankan AI services secara lokal)
 - Project Supabase (URL + Publishable Key; plus Session Pooler URI jika memakai auto-migrate BE)
 
 ### 1. Setup & Jalankan Backend (`BE/`)
@@ -153,6 +162,26 @@ npm run dev
 ```
 
 Aplikasi frontend berjalan di `http://localhost:5173`.
+
+### 3. Menjalankan AI Services Secara Lokal (Opsional)
+
+Secara default `BE/.env` sudah mengarah ke kedua layanan live di Render, namun keduanya juga dapat dijalankan secara lokal dari folder `AI/`:
+
+- **Nutrition AI (`AI/nutritions-services/`, contoh port `8001`):**
+  File `AI/nutritions-services/requirements.txt` saat ini masih kosong, jadi install dependensinya terlebih dahulu (`fastapi uvicorn keras tensorflow numpy pydantic`, atau backend Keras sesuai environment Anda), lalu jalankan:
+  ```bash
+  cd AI/nutritions-services
+  uvicorn app:app --reload --port 8001
+  ```
+- **Workout AI (`AI/workout-services/`, contoh port `8000`):**
+  ```bash
+  cd AI/workout-services
+  pip install -r requirements.txt
+  uvicorn api:app --reload --port 8000
+  ```
+  Setelah berjalan, Swagger UI tersedia di `http://localhost:8000/docs`.
+
+Bila menggunakan instance lokal, arahkan `NUTRITION_AI_URL=http://localhost:8001` dan `WORKOUT_AI_URL=http://localhost:8000` di `BE/.env`.
 
 ### Mode Demo Tanpa Login
 
